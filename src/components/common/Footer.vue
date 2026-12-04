@@ -1,88 +1,92 @@
 <template>
-  <footer class="py-16 text-white bg-neutral-900">
-    <div class="max-w-6xl px-6 mx-auto">
-      <div class="grid gap-10 mb-12 md:grid-cols-3">
-        <!-- Brand -->
-        <div>
-          <div class="flex items-center gap-3 mb-3">
-            <div class="relative flex items-center justify-center w-8 h-8">
-              <div class="absolute inset-0 rounded-lg border border-[#dab996]/40 rotate-45"></div>
-              <span class="relative text-sm font-bold text-[#dab996]" style="font-family:'Playfair Display',serif">N</span>
-            </div>
-            <span class="font-semibold text-white" style="font-family:'DM Sans',sans-serif">{{ data.personal.name }}</span>
-          </div>
-          <p class="text-sm leading-relaxed text-neutral-400" style="font-family:'DM Sans',sans-serif">
-            {{ data.personal.role }}
-          </p>
-        </div>
-
-
-        <!-- Quick Links -->
-        <div>
-          <h4 class="mb-4 text-xs font-semibold tracking-widest uppercase text-neutral-500" style="font-family:'DM Sans',sans-serif">Navigate</h4>
-          <div class="space-y-2">
-            <a v-for="link in quickLinks" :key="link.id" :href="`#${link.id}`"
-              class="block text-sm text-neutral-400 hover:text-[#dab996] transition-colors duration-200"
-              style="font-family:'DM Sans',sans-serif">
-              {{ link.label }}
-            </a>
-          </div>
-        </div>
-
-
-        <!-- Social -->
-        <div>
-          <h4 class="mb-4 text-xs font-semibold tracking-widest uppercase text-neutral-500" style="font-family:'DM Sans',sans-serif">Connect</h4>
-          <div class="flex gap-3">
-            <a :href="data.personal.github" target="_blank" rel="noopener noreferrer"
-              class="flex items-center justify-center transition-all duration-200 border rounded-lg w-9 h-9 border-neutral-700 text-neutral-400 hover:text-white hover:border-neutral-500">
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-              </svg>
-            </a>
-            <a :href="data.personal.linkedin" target="_blank" rel="noopener noreferrer"
-              class="w-9 h-9 rounded-lg border border-neutral-700 flex items-center justify-center
-                text-neutral-400 hover:text-[#0077b5] hover:border-[#0077b5]/40 transition-all duration-200">
-              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-              </svg>
-            </a>
-            <a :href="`mailto:${data.personal.email}`"
-              class="w-9 h-9 rounded-lg border border-neutral-700 flex items-center justify-center
-                text-neutral-400 hover:text-[#dab996] hover:border-[#dab996]/40 transition-all duration-200">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-
-
-      <!-- Bottom -->
-      <div class="flex flex-col items-center justify-between gap-3 pt-8 border-t border-neutral-800 sm:flex-row">
-        <p class="text-xs text-neutral-500" style="font-family:'DM Sans',sans-serif">
-          © {{ new Date().getFullYear() }} {{ data.personal.name }}. Built with Vue.js & Tailwind CSS.
+  <footer class="theme-dark relative overflow-hidden border-t border-ink/[0.07]">
+    <div class="mx-auto max-w-7xl px-5 pt-16 md:px-12">
+      <div class="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
+        <p class="max-w-sm text-mute">
+          Designed &amp; built by {{ data.personal.fullName }} with Vue.js and Tailwind CSS.
         </p>
-        <p class="text-xs text-neutral-600" style="font-family:'DM Sans',sans-serif">Designed with ♥</p>
+
+        <nav class="flex flex-wrap gap-x-8 gap-y-3 text-sm" aria-label="Footer">
+          <a v-for="l in links" :key="l.id" :href="`#${l.id}`" class="link text-mute hover:text-ink">{{ l.label }}</a>
+        </nav>
+
+        <a href="#home" class="group inline-flex items-center gap-3 text-sm text-mute hover:text-ink">
+          Back to top
+          <span class="grid h-10 w-10 place-items-center rounded-full border border-ink/15 transition-all duration-500 group-hover:-translate-y-1 group-hover:bg-ink group-hover:text-paper">
+            <Icon name="arrow-up" :size="16" />
+          </span>
+        </a>
       </div>
+
+      <div class="mt-12 flex flex-wrap items-center justify-between gap-4 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-dim">
+        <span>© {{ year }} {{ data.personal.shortName }}</span>
+        <span class="flex items-center gap-2">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400" /> {{ data.personal.availability }}
+        </span>
+      </div>
+    </div>
+
+    <!-- giant wordmark -->
+    <div class="wordmark select-none" aria-hidden="true">
+      <span>nina</span><span class="serif-accent">esico</span>
     </div>
   </footer>
 </template>
 
-
 <script setup>
-import { portfolioData } from '../../data/portfolio.js'
+import { portfolioData as data } from '../../data/portfolio.js'
+import Icon from './Icon.vue'
 
-
-const data = portfolioData
-
-
-const quickLinks = [
+const year = new Date().getFullYear()
+const links = [
   { id: 'about', label: 'About' },
   { id: 'skills', label: 'Skills' },
-  { id: 'projects', label: 'Projects' },
+  { id: 'projects', label: 'Work' },
   { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' },
 ]
 </script>
+
+<style scoped>
+.wordmark {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.04em;
+  margin-top: 2rem;
+  margin-bottom: -0.22em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(5rem, 22vw, 22rem);
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  background: linear-gradient(180deg, rgba(244, 237, 228, 0.16), rgba(244, 237, 228, 0.02) 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.wordmark .serif-accent {
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+.link {
+  position: relative;
+  transition: color 0.3s ease;
+}
+.link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+</style>
