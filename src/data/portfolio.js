@@ -1,9 +1,14 @@
 export const portfolioData = {
   personal: {
     name: "Nina",
+    fullName: "Christina M. Esico",
+    shortName: "Nina Esico",
     role: "Computer Science Student",
     tagline: "Aspiring Software Engineer | with Specialization in Intelligent Systems",
-    profileImage: "/imageME.jpeg",
+    // Rotating words shown in the hero
+    roles: ["Frontend Developer", "AI Explorer", "UI/UX Enthusiast", "Problem Solver"],
+    availability: "Available for OJT / Internship",
+    profileImage: "/profile.webp",
     resumeUrl: "/Esico_Resume.pdf",
     facebook: "https://www.facebook.com/nina.esico/",
     instagram: "https://www.instagram.com/nnaasco/",
@@ -20,6 +25,12 @@ export const portfolioData = {
       "Experience with Front-End web development",
       "Quick learner with a collaborative mindset",
       "Willingness to take on challenges and adapt to new technologies"
+    ],
+    learning: [
+      "Advanced Vue.js patterns",
+      "Full-stack development",
+      "Artificial Intelligence",
+      "System Design"
     ],
     interests: [
       "Software Development",

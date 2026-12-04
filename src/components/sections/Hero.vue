@@ -1,207 +1,362 @@
 <template>
-  <section
-    id="home"
-    ref="heroRef"
-    class="relative flex items-center justify-center min-h-screen overflow-hidden bg-[#faf8f5]"
-  >
-    <!-- Parallax background layer -->
-    <div
-      class="absolute inset-0 pointer-events-none"
-      :style="{ transform: `translateY(${parallaxY}px)` }"
-    >
-      <!-- Large warm gradient blob -->
-      <div class="absolute rounded-full -top-32 -right-32 w-175 h-175"
-        style="background: radial-gradient(circle, rgba(188,132,85,0.12) 0%, rgba(188,132,85,0.04) 50%, transparent 70%);">
-      </div>
-      <div class="absolute rounded-full -bottom-48 -left-24 w-125 h-125"
-        style="background: radial-gradient(circle, rgba(168,109,66,0.08) 0%, transparent 70%);">
-      </div>
-      <!-- Fine dot grid -->
-      <div class="absolute inset-0 opacity-[0.025]"
-        style="background-image: radial-gradient(circle, #78716c 1px, transparent 1px); background-size: 28px 28px;">
-      </div>
+  <section id="home" ref="root" class="hero relative min-h-[100svh] overflow-x-clip" @pointermove="onPointer">
+    <!-- background: aurora blobs, grid, spotlight -->
+    <div class="hero-bg pointer-events-none absolute inset-0" aria-hidden="true">
+      <div class="blob blob-1" :style="parallax(0.15)" />
+      <div class="blob blob-2" :style="parallax(-0.1)" />
+      <div class="blob blob-3" :style="parallax(0.08)" />
+      <div class="grid-lines" />
+      <div class="spot" :style="{ '--sx': mouse.x + 'px', '--sy': mouse.y + 'px' }" />
     </div>
 
-    <!-- Decorative editorial line top-left -->
-    <div class="absolute flex-col items-center hidden gap-2 pointer-events-none top-28 left-8 md:left-16 md:flex opacity-30">
-      <div class="w-px h-16 bg-[#a86d42]"></div>
-      <span class="text-[10px] tracking-[0.3em] uppercase text-[#a86d42] rotate-90 translate-y-8" style="font-family:'DM Sans',sans-serif">scroll</span>
-    </div>
-
-    <!-- Content -->
-    <div class="relative z-10 w-full text-center section-container lg:text-left">
-      <div class="max-w-5xl mx-auto lg:mx-0">
-
-        <!-- Availability badge -->
-        <div class="inline-flex items-center gap-2.5 px-4 py-2 mb-10 rounded-full border border-[#e9d3bc] bg-[#faf5f0] animate-in-badge">
-          <span class="w-2 h-2 rounded-full shrink-0 bg-emerald-500 animate-pulse"></span>
-          <span class="text-xs font-medium tracking-wide text-neutral-600" style="font-family:'DM Sans',sans-serif">
-            Available for OJT / Internship
+    <div class="relative mx-auto grid min-h-[100svh] max-w-7xl grid-cols-1 items-center gap-12 px-5 pt-28 pb-24 md:px-12 lg:grid-cols-12">
+      <!-- copy -->
+      <div class="lg:col-span-7">
+        <div class="in" style="--d: 0.1s">
+          <span class="inline-flex items-center gap-2.5 rounded-full border border-ink/10 bg-white/60 px-4 py-2 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-mute backdrop-blur">
+            <span class="relative flex h-2 w-2">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
+              <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+            </span>
+            {{ data.personal.availability }}
           </span>
         </div>
 
-        <!-- Main headline — staggered reveal -->
-        <div class="mb-2 overflow-hidden">
-          <h1 class="text-5xl md:text-7xl lg:text-8xl font-black leading-[0.95] tracking-tight text-neutral-900 animate-in-h1-1">
-            Hi, I'm
-          </h1>
-        </div>
-        <div class="mb-6 overflow-hidden">
-          <h1 class="text-5xl md:text-7xl lg:text-8xl font-black leading-[0.95] tracking-tight text-[#a86d42] italic animate-in-h1-2">
-            {{ data.personal.name }}
-          </h1>
+        <p class="in mt-8 font-mono text-sm uppercase tracking-[0.2em] text-mute" style="--d: 0.15s">Hello, I'm</p>
+        <h1 class="mt-3 text-[clamp(3.4rem,8.6vw,8rem)] font-semibold leading-[0.88] tracking-[-0.05em]">
+          <span class="line"><span class="in-up" style="--d: 0.2s">Christina</span></span>
+          <span class="line">
+            <span class="in-up" style="--d: 0.32s"><span class="serif-accent text-aurora pr-[0.06em]">Nina</span> Esico<span class="text-coral">.</span></span>
+          </span>
+        </h1>
+
+        <p class="in mt-8 max-w-xl text-lg leading-relaxed text-mute md:text-xl" style="--d: 0.55s">
+          {{ data.personal.role }} specializing in Intelligent Systems — turning ideas into clean,
+          human-centered software with a touch of AI.
+        </p>
+
+        <div class="in mt-5 flex items-center gap-3 text-base md:text-lg" style="--d: 0.65s">
+          <span class="h-px w-8 bg-ink/30" />
+          <span class="text-mute">Currently a</span>
+          <span class="relative inline-block min-w-[11ch] font-medium">
+            <span :key="roleIndex" class="role-in inline-block">{{ roles[roleIndex] }}</span>
+          </span>
         </div>
 
-        <!-- Role & Tagline -->
-        <div class="mb-3 overflow-hidden">
-          <p class="text-lg font-medium md:text-xl text-neutral-500 animate-in-sub" style="font-family:'DM Sans',sans-serif">
-            {{ data.personal.role }}
-          </p>
-        </div>
-        <div class="mb-12 overflow-hidden">
-          <p class="max-w-xl text-base md:text-lg text-neutral-400 animate-in-sub2" style="font-family:'DM Sans',sans-serif; animation-delay: 0.7s">
-            {{ data.personal.tagline }}
-          </p>
-        </div>
-
-        <!-- CTA Buttons -->
-        <div class="flex flex-col items-center justify-center gap-4 mb-16 sm:flex-row lg:justify-start animate-in-cta">
-          <a
-            href="#projects"
-            ref="magnetBtn"
-            class="magnetic-btn w-full sm:w-auto px-8 py-4 text-sm font-medium text-white rounded-full bg-neutral-900 hover:bg-[#8c5835] transition-all duration-300 hover:shadow-xl hover:shadow-neutral-900/20 hover:-translate-y-0.5 text-center"
-            style="font-family:'DM Sans',sans-serif"
-          >
-            View My Work
+        <div class="in mt-10 flex flex-wrap items-center gap-3" style="--d: 0.85s">
+          <a v-magnetic href="#projects" class="btn btn-solid">
+            View my work <Icon name="arrow" :size="18" />
           </a>
-          <a
-            href="#contact"
-            class="w-full px-8 py-4 text-sm font-medium text-center transition-all duration-300 border rounded-full sm:w-auto border-neutral-300 text-neutral-700 hover:border-neutral-900 hover:text-neutral-900"
-            style="font-family:'DM Sans',sans-serif"
-          >
-            Get in Touch →
+          <a :href="data.personal.resumeUrl" download class="btn btn-ghost">
+            <Icon name="download" :size="18" /> Résumé
           </a>
+          <div class="ml-1 flex items-center gap-1">
+            <a
+              v-for="s in socials"
+              :key="s.name"
+              :href="s.href"
+              :target="s.name === 'mail' ? undefined : '_blank'"
+              rel="noopener noreferrer"
+              :aria-label="s.label"
+              class="grid h-11 w-11 place-items-center rounded-full text-mute transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/70 hover:text-ink"
+            >
+              <Icon :name="s.name" :size="18" />
+            </a>
+          </div>
         </div>
+      </div>
 
-        <!-- Social Links -->
-        <div class="flex items-center justify-center gap-5 lg:justify-start animate-in-social">
-          <a :href="data.personal.github" target="_blank" rel="noopener noreferrer"
-            class="text-neutral-400 hover:text-neutral-900 transition-all duration-300 hover:-translate-y-0.5"
-            aria-label="GitHub">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+      <!-- portrait -->
+      <div class="relative mx-auto w-full max-w-[22rem] lg:col-span-5 lg:max-w-[26rem] in-scale" style="--d: 0.35s">
+        <div class="portrait-wrap" :style="tilt">
+          <div class="portrait-glow" />
+          <div class="portrait">
+            <img :src="data.personal.profileImage" :alt="`Portrait of ${data.personal.fullName}`" class="h-full w-full object-cover object-[50%_30%]" />
+          </div>
+
+          <!-- rotating badge -->
+          <div class="badge">
+            <svg viewBox="0 0 120 120" class="badge-text">
+              <defs>
+                <path id="circle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" />
+              </defs>
+              <text>
+                <textPath href="#circle" startOffset="0" textLength="286" lengthAdjust="spacing">OPEN TO OJT • INTERNSHIPS • COLLABS •</textPath>
+              </text>
             </svg>
-          </a>
-          <a :href="data.personal.linkedin" target="_blank" rel="noopener noreferrer"
-            class="text-neutral-400 hover:text-[#0077b5] transition-all duration-300 hover:-translate-y-0.5"
-            aria-label="LinkedIn">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-            </svg>
-          </a>
-          <a :href="`mailto:${data.personal.email}`"
-            class="text-neutral-400 hover:text-[#a86d42] transition-all duration-300 hover:-translate-y-0.5"
-            aria-label="Email">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-            </svg>
-          </a>
+            <span class="badge-core"><Icon name="arrow-up-right" :size="22" /></span>
+          </div>
 
-          <div class="w-16 h-px ml-1 bg-neutral-300"></div>
-          <span class="text-xs tracking-wider text-neutral-400" style="font-family:'DM Sans',sans-serif">Connect</span>
+          <!-- floating chips -->
+          <span class="float-chip chip-a">✦ Python</span>
+          <span class="float-chip chip-b">Vue.js</span>
+          <span class="float-chip chip-c">AI / ML</span>
         </div>
       </div>
     </div>
 
-    <!-- Scroll indicator -->
-    <div class="absolute flex flex-col items-center gap-2 -translate-x-1/2 bottom-8 left-1/2 animate-bounce-gentle opacity-60">
-      <div class="w-px h-8 bg-neutral-400"></div>
-      <svg class="w-4 h-4 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9l-7 7-7-7"/>
-      </svg>
+    <!-- bottom meta row -->
+    <div class="in absolute bottom-6 left-0 right-0 mx-auto hidden max-w-7xl items-center justify-between px-12 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-dim md:flex" style="--d: 1.1s">
+      <span>CS · Intelligent Systems</span>
+      <a href="#about" class="group flex items-center gap-3 hover:text-ink transition-colors">
+        Scroll to explore
+        <span class="scroll-pill"><span /></span>
+      </a>
+      <span>Class of {{ gradYear }}</span>
     </div>
   </section>
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
-import { portfolioData } from '../../data/portfolio.js'
+import { ref, reactive, computed, onMounted, onUnmounted } from 'vue'
+import { portfolioData as data } from '../../data/portfolio.js'
+import Icon from '../common/Icon.vue'
 
-const data = portfolioData
-const heroRef = ref(null)
-const parallaxY = ref(0)
-const magnetBtn = ref(null)
+const roles = data.personal.roles
+const roleIndex = ref(0)
+const gradYear = (data.education[0]?.period.match(/Expected (\d{4})/) || [])[1] ?? ''
 
-const handleScroll = () => {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-  parallaxY.value = window.scrollY * 0.25
+const socials = [
+  { name: 'github', label: 'GitHub', href: data.personal.github },
+  { name: 'linkedin', label: 'LinkedIn', href: data.personal.linkedin },
+  { name: 'mail', label: 'Email', href: `mailto:${data.personal.email}` },
+]
+
+const root = ref(null)
+const mouse = reactive({ x: -999, y: -999, nx: 0, ny: 0 })
+const scrollY = ref(0)
+
+function onPointer(e) {
+  const r = root.value.getBoundingClientRect()
+  mouse.x = e.clientX - r.left
+  mouse.y = e.clientY - r.top
+  mouse.nx = (e.clientX / window.innerWidth - 0.5) * 2
+  mouse.ny = (e.clientY / window.innerHeight - 0.5) * 2
 }
 
-// Magnetic button effect
-const setupMagnet = () => {
-  const btn = magnetBtn.value
-  if (!btn) return
+const parallax = (k) => ({
+  transform: `translate3d(${mouse.nx * 40 * k * 3}px, ${scrollY.value * k + mouse.ny * 30 * k * 3}px, 0)`,
+})
+const tilt = computed(() => ({
+  transform: `perspective(1200px) rotateY(${mouse.nx * 6}deg) rotateX(${-mouse.ny * 6}deg)`,
+}))
 
-  btn.addEventListener('mousemove', (e) => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const rect = btn.getBoundingClientRect()
-    const x = e.clientX - rect.left - rect.width / 2
-    const y = e.clientY - rect.top - rect.height / 2
-    btn.style.transform = `translate(${x * 0.15}px, ${y * 0.15}px) translateY(-2px)`
-  })
-
-  btn.addEventListener('mouseleave', () => {
-    btn.style.transform = 'translate(0, 0)'
-  })
-}
+const onScroll = () => (scrollY.value = window.scrollY)
+let timer
 
 onMounted(() => {
-  window.addEventListener('scroll', handleScroll, { passive: true })
-  setupMagnet()
+  window.addEventListener('scroll', onScroll, { passive: true })
+  timer = setInterval(() => (roleIndex.value = (roleIndex.value + 1) % roles.length), 2400)
 })
-onUnmounted(() => window.removeEventListener('scroll', handleScroll))
+onUnmounted(() => {
+  window.removeEventListener('scroll', onScroll)
+  clearInterval(timer)
+})
 </script>
 
 <style scoped>
-@keyframes in-badge {
-  from { opacity: 0; transform: translateY(-12px); }
-  to   { opacity: 1; transform: translateY(0); }
+/* ---- background ---- */
+.hero-bg {
+  /* fade the glow/grid out so the hero blends into the next section (no hard edge) */
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
 }
-@keyframes in-h1 {
-  from { opacity: 0; transform: translateY(100%); }
-  to   { opacity: 1; transform: translateY(0); }
+.blob {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(90px);
+  opacity: 0.4;
+  will-change: transform;
 }
-@keyframes in-sub {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: translateY(0); }
+.blob-1 {
+  width: 42rem; height: 42rem;
+  top: -14rem; right: -10rem;
+  background: radial-gradient(circle, #ff8a5c 0%, transparent 65%);
+  animation: drift 18s ease-in-out infinite alternate;
 }
-@keyframes in-fade {
-  from { opacity: 0; }
-  to   { opacity: 1; }
+.blob-2 {
+  width: 36rem; height: 36rem;
+  bottom: -16rem; left: -12rem;
+  background: radial-gradient(circle, #b597ff 0%, transparent 65%);
+  opacity: 0.32;
+  animation: drift 22s ease-in-out infinite alternate-reverse;
 }
-@keyframes bounce-gentle {
-  0%, 100% { transform: translateX(-50%) translateY(0); }
-  50%       { transform: translateX(-50%) translateY(6px); }
+.blob-3 {
+  width: 24rem; height: 24rem;
+  top: 30%; left: 40%;
+  background: radial-gradient(circle, #ffbf5e 0%, transparent 65%);
+  opacity: 0.3;
+  animation: drift 16s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  to { translate: 4rem 3rem; scale: 1.15; }
+}
+.grid-lines {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(29, 22, 24, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(29, 22, 24, 0.05) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
+}
+.spot {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(500px circle at var(--sx) var(--sy), rgba(255, 154, 102, 0.12), transparent 60%);
 }
 
-.animate-in-badge  { animation: in-badge 0.6s cubic-bezier(0.16,1,0.3,1) 0.1s both; }
-.animate-in-h1-1   { animation: in-h1   0.8s cubic-bezier(0.16,1,0.3,1) 0.2s both; }
-.animate-in-h1-2   { animation: in-h1   0.8s cubic-bezier(0.16,1,0.3,1) 0.35s both; }
-.animate-in-sub    { animation: in-sub  0.7s cubic-bezier(0.16,1,0.3,1) 0.55s both; }
-.animate-in-sub2   { animation: in-sub  0.7s cubic-bezier(0.16,1,0.3,1) 0.7s  both; }
-.animate-in-cta    { animation: in-fade 0.7s ease 0.9s both; }
-.animate-in-social { animation: in-fade 0.7s ease 1.1s both; }
-
-.animate-bounce-gentle {
-  animation: bounce-gentle 2.5s ease-in-out infinite;
+/* ---- headline ---- */
+.line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+.in-up {
+  display: inline-block;
+  animation: up 1.1s cubic-bezier(0.16, 1, 0.3, 1) var(--d) both;
+}
+.in {
+  animation: fade-up 1s cubic-bezier(0.16, 1, 0.3, 1) var(--d) both;
+}
+.in-scale {
+  animation: scale-in 1.4s cubic-bezier(0.16, 1, 0.3, 1) var(--d) both;
+}
+@keyframes up {
+  from { transform: translateY(110%); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.9) translateY(30px); filter: blur(10px); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  [class*="animate-in"],
-  .animate-bounce-gentle {
-    animation: none;
-    opacity: 1;
-    transform: none;
-  }
+.role-in {
+  animation: role-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes role-in {
+  from { opacity: 0; transform: translateY(60%); filter: blur(4px); }
+}
+
+/* ---- portrait ---- */
+.portrait-wrap {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-style: preserve-3d;
+}
+.portrait {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px 999px 2rem 2rem;
+  overflow: hidden;
+  background: #fff;
+  border: 6px solid #fffaf4;
+  box-shadow: 0 0 0 1px rgba(29, 22, 24, 0.08), 0 40px 80px -30px rgba(110, 60, 30, 0.45);
+}
+.portrait img {
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.portrait-wrap:hover .portrait img {
+  transform: scale(1.04);
+}
+.portrait-glow {
+  position: absolute;
+  inset: -8%;
+  border-radius: 999px 999px 3rem 3rem;
+  background: conic-gradient(from 180deg, #ffbf5e, #f2583e, #b597ff, #ffbf5e);
+  filter: blur(50px);
+  opacity: 0.4;
+  animation: spin 14s linear infinite;
+}
+
+.badge {
+  position: absolute;
+  left: -2.2rem;
+  bottom: 12%;
+  width: 7.5rem;
+  height: 7.5rem;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: #1d1618;
+  border: 4px solid #f7f1e9;
+  transform: translateZ(40px);
+}
+.badge-text {
+  position: absolute;
+  inset: 0;
+  animation: spin 16s linear infinite;
+  fill: #f7f1e9;
+  font-family: var(--font-mono);
+  font-size: 9.6px;
+  letter-spacing: 1.5px;
+}
+.badge-core {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffbf5e, #f2583e);
+  color: #1d1618;
+}
+
+.float-chip {
+  position: absolute;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(255, 250, 244, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(29, 22, 24, 0.1);
+  box-shadow: 0 10px 30px -12px rgba(110, 60, 30, 0.35);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  transform: translateZ(60px);
+  animation: bob 6s ease-in-out infinite;
+}
+.chip-a { top: 10%; right: -1.5rem; }
+.chip-b { top: 46%; right: -2.5rem; animation-delay: -2s; color: #d9622f; }
+.chip-c { top: 22%; left: -1.75rem; animation-delay: -4s; color: #7b54e0; }
+
+@keyframes bob {
+  50% { translate: 0 -10px; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.scroll-pill {
+  position: relative;
+  width: 1.25rem;
+  height: 2rem;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+}
+.scroll-pill span {
+  position: absolute;
+  left: 50%;
+  top: 0.35rem;
+  width: 3px;
+  height: 6px;
+  margin-left: -1.5px;
+  border-radius: 3px;
+  background: currentColor;
+  animation: wheel 1.8s ease-in-out infinite;
+}
+@keyframes wheel {
+  0% { opacity: 0; transform: translateY(0); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(12px); }
+}
+
+@media (max-width: 640px) {
+  .badge { left: -0.75rem; width: 6rem; height: 6rem; }
+  .badge-text { font-size: 9px; }
+  .chip-a, .chip-b { right: -0.5rem; }
+  .chip-c { left: -0.5rem; }
 }
 </style>
